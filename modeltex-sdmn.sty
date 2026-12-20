@@ -1,0 +1,66 @@
+%%
+%% This is file `modeltex-sdmn.sty',
+%% generated with the docstrip utility.
+%%
+%% The original source files were:
+%%
+%% modeltex-sdmn.dtx  (with options: `package')
+%% Copyright (C) 2026 Geraldo Xexeo. LPPL 1.3c or later.
+%% Generated file. Edit modeltex-sdmn.dtx.
+\NeedsTeXFormat{LaTeX2e}[2020-10-01]
+\ProvidesPackage{modeltex-sdmn}[2026/12/20 v0.1.0 Shared data models with TikZ]
+\RequirePackage{modeltex-base}[2026/12/19]
+\usetikzlibrary{shapes.misc,shapes.multipart}
+\definecolor{sdmnInk}{HTML}{2A4B43}
+\definecolor{sdmnDataFill}{HTML}{EAF6EF}
+\definecolor{sdmnTypeFill}{HTML}{EDF2FC}
+
+\tikzset{
+  sdmn element/.style={modeltex node,draw=sdmnInk,text width=32mm,
+    minimum height=11mm,inner sep=3pt,outer sep=0pt},
+  sdmn data item/.style={sdmn element,fill=sdmnDataFill,
+    chamfered rectangle,chamfered rectangle corners={north east},
+    chamfered rectangle sep=1.25mm,
+    path picture={\draw[sdmnInk]
+      ([xshift=-2.5mm]path picture bounding box.north east)
+      -- ++(0,-2.5mm) -- ++(2.5mm,0);}},
+  sdmn item definition/.style={sdmn element,fill=sdmnTypeFill,
+    rectangle split,rectangle split parts=2},
+  sdmn context/.style={sdmn element,densely dashed,rounded corners=2pt,fill=white},
+  sdmn composition/.style={draw=sdmnInk,{Diamond[length=2.4mm]}-{Straight Barb[angle=45:2.2mm]}},
+  sdmn reference/.style={draw=sdmnInk,dash pattern=on 5pt off 2.5pt,
+    -{Straight Barb[angle=45:2.2mm]}},
+  sdmn data association/.style={draw=sdmnInk,densely dotted,
+    -{Straight Barb[angle=45:2.2mm]}},
+  sdmn annotation/.style={draw=sdmnInk,densely dotted,-},
+}
+\NewDocumentEnvironment{sdmndiagram}{O{}}
+  {\begin{tikzpicture}[node distance=12mm,#1]}
+  {\end{tikzpicture}}
+\NewDocumentCommand\sdmnfit{O{\linewidth} m}{\diagramfit[#1]{#2}}
+\NewDocumentCommand\SDMNDataItem{O{} m m}
+  {\modeltexNode[sdmn data item,#1]{#2}{#3}}
+\NewDocumentCommand\SDMNItemDefinition{O{} m m m}
+  {\node[sdmn item definition,#1] (#2) {\textbf{#3}\nodepart{two}#4};}
+\NewDocumentCommand\SDMNContext{O{} m m m}
+  {\modeltexNode[sdmn context,#1]{#2}{\textit{\scriptsize #3}\\#4}}
+
+\newcommand\sdmn@link[5]{%
+  \begingroup
+  \tikzset{modeltex link/.append style={#1},
+    modeltex label/.append style={fill=white}}
+  \modeltexLink[#2]{#3}{#4}{#5}%
+  \endgroup}
+\NewDocumentCommand\SDMNComposition{O{} m m}
+  {\sdmn@link{sdmn composition}{#1}{#2}{#3}{}}
+\NewDocumentCommand\SDMNReference{O{} m m}
+  {\sdmn@link{sdmn reference}{#1}{#2}{#3}{}}
+\NewDocumentCommand\SDMNDataAssociation{O{} m m O{}}
+  {\sdmn@link{sdmn data association}{#1}{#2}{#3}{#4}}
+\NewDocumentCommand\SDMNType{O{} m m}
+  {\sdmn@link{sdmn annotation}{#1}{#2}{#3}{type}}
+\NewDocumentCommand\SDMNUse{O{} m m}
+  {\sdmn@link{sdmn annotation}{#1}{#2}{#3}{}}
+\endinput
+%%
+%% End of file `modeltex-sdmn.sty'.

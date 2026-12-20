@@ -1,19 +1,48 @@
 # ModelTeX-sdmn
 
-Pacote planejado da família [ModelTeX](https://github.com/xexeo/ModelTeX) para diagramas em LaTeX/TikZ.
+Pacote LaTeX/TikZ para desenhar modelos de dados compartilhados da família [ModelTeX](https://github.com/xexeo/ModelTeX). A versão inicial 0.1.0 representa itens de dados, suas definições e os vínculos usados para documentar o compartilhamento entre BPMN, CMMN e DMN.
 
-**Estado:** repositório de preparação.
-**Norma de referência:** [SDMN 1.0](https://www.omg.org/spec/SDMN/1.0).
-**Tarefa:** [MT-005 no TODO do ModelTeX](https://github.com/xexeo/ModelTeX/blob/main/TODO.md).
+[Manual em PDF](docs/manual.pdf) · [Exemplo em PDF](docs/demo.pdf) · [Código do exemplo](examples/demo.tex)
 
-## Primeiro incremento
+## Cobertura
 
-Elementos do modelo de dados compartilhado e seus vínculos com processos, casos e decisões.
+| Conceito | Comando |
+| --- | --- |
+| Item de dados com canto dobrado | SDMNDataItem |
+| Definição de item com compartimentos | SDMNItemDefinition |
+| Composição de itens | SDMNComposition |
+| Referência entre itens | SDMNReference |
+| Mapeamento de dados | SDMNDataAssociation |
+| Contexto e vínculo para documentar o uso | SDMNContext, SDMNUse |
+| Vínculo documental para a definição do item | SDMNType |
 
-Exemplo de aceitação: Um conjunto de dados compartilhado por um processo BPMN, um caso CMMN e uma decisão DMN.
+O exemplo mostra a mesma solicitação como objeto de dados de um processo BPMN, item do arquivo de um caso CMMN e entrada de uma decisão DMN. Os três contextos são rótulos de documentação e podem ser desenhados sem carregar esses outros pacotes.
 
-A primeira entrega terá escopo documentado, estilos TikZ e comandos de alto nível quando aplicáveis, fonte DocStrip, exemplo compilável em pdfLaTeX e LuaLaTeX e documentação do build. O README registrará a cobertura da especificação, a versão da dependência compartilhada e a licença usada na publicação.
+A referência do projeto é [SDMN 1.0](https://www.omg.org/spec/SDMN/1.0). A implementação gráfica inicial se baseia no capítulo 10 do [PDF SDMN 1.0 beta 2](https://www.omg.org/spec/SDMN/1.0/Beta2/PDF). O pacote desenha o subconjunto acima. Importação XML, validação de modelos e avaliação de transformações ficam fora desta versão.
 
-## Coordenação
+## Instalação e uso
 
-Claude é o desenvolvedor principal. Codex prepara as versões iniciais, ChatGPT coordena a identidade visual e Antigravity coordena as páginas e os textos. Consulte o [protocolo de cooperação do ModelTeX](https://github.com/xexeo/ModelTeX/blob/main/COOPERACAO.md) para assumir a tarefa, combinar escopo e pedir revisão.
+Coloque [modeltex-sdmn.sty](modeltex-sdmn.sty) e [modeltex-base.sty](https://github.com/xexeo/ModelTeX-base/blob/main/modeltex-base.sty) no projeto ou na sua árvore TeX. A dependência usada na validação foi o **ModelTeX-base 0.4.1**.
+
+    \usepackage{modeltex-sdmn}
+
+    \begin{sdmndiagram}
+      \SDMNDataItem{req}{Solicitação}
+      \SDMNItemDefinition[right=12mm of req]{tipo}{Solicitação}
+        {identificador: string\\prioridade: number}
+      \SDMNType{req.e}{tipo.w}
+    \end{sdmndiagram}
+
+Os conectores aceitam as chaves de rota e rótulo do ModelTeX-base. A associação de dados recebe um rótulo de transformação opcional depois do segundo item.
+
+## Build
+
+Execute na raiz do repositório com a dependência ModelTeX-base disponível.
+
+    latex modeltex-sdmn.ins
+    pdflatex -jobname=demo-pdftex examples/demo.tex
+    lualatex -jobname=demo-luatex examples/demo.tex
+    lualatex modeltex-sdmn.dtx
+    lualatex modeltex-sdmn.dtx
+
+A fonte editável é [modeltex-sdmn.dtx](modeltex-sdmn.dtx). O manual usa fvextra para quebrar linhas longas de código. Licença [LPPL 1.3c ou posterior](LICENSE.md).

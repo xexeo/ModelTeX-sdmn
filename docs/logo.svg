@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="699" height="176" viewBox="0 0 699 176" role="img">
+<title>ModelTeX-sdmn</title>
+<g transform="translate(12 16) scale(2.25)"><rect x="2" y="2" width="60" height="60" rx="12" fill="#FFFFFF" stroke="#1B2540" stroke-width="2.5"/>
+<g fill="#E9F6EE" stroke="#276452" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 15h17l8 8v26H20Z"/><path d="M37 15v8h8M26 31h12m-12 7h12" fill="none"/><path d="M15 22h-3v32h26v-2" fill="none"/></g>
+<path fill="#E08A2E" d="M53.5 5.5q1.1 4.2 5.3 5.3-4.2 1.1-5.3 5.3-1.1-4.2-5.3-5.3 4.2-1.1 5.3-5.3Z"/></g>
+<text id="wordmark" x="184" y="96" fill="#1B2540" font-family="Bahnschrift, 'Segoe UI', system-ui, sans-serif" font-size="72" font-weight="700" letter-spacing="-1.2">ModelTeX<tspan fill="#276452">-sdmn</tspan></text>
+<rect x="188" y="128" width="44" height="4" rx="2" fill="#E08A2E"/>
+<text id="subtitle" x="246" y="137" fill="#4F5D75" font-family="'Segoe UI', system-ui, sans-serif" font-size="19" font-weight="600" letter-spacing="2.0">SHARED DATA · LaTeX / TikZ</text>
+</svg>

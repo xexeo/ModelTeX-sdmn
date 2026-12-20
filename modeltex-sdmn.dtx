@@ -1,0 +1,128 @@
+% modeltex-sdmn.dtx. Copyright 2026 Geraldo Xexéo. LPPL 1.3c or later.
+% \iffalse
+%<*driver>
+\documentclass[a4paper,11pt]{ltxdoc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{modeltex-sdmn}
+\usepackage{hyperref}
+\usepackage{fvextra}
+\DefineVerbatimEnvironment{modeltexmanualcode}{Verbatim}
+  {fontsize=\small,breaklines,breakanywhere,numbers=left,xleftmargin=2em}
+\setlength{\emergencystretch}{2em}
+\DisableCrossrefs
+\begin{document}
+  \DocInput{modeltex-sdmn.dtx}
+\end{document}
+%</driver>
+% \fi
+% \title{\textsf{modeltex-sdmn}\\\large Shared data models in TikZ}
+% \author{Geraldo Xexéo}
+% \date{Version 0.1.0}
+% \maketitle
+% \tableofcontents
+%
+% \section{Scope}
+% A \emph{DataItem} identifies data that can be used across BPM+ models.
+% An \emph{ItemDefinition} describes its structure. The package draws these
+% concepts and three SDMN connector families. Its shapes and connectors are
+% based on Chapter~10 of the OMG \href{https://www.omg.org/spec/SDMN/1.0/Beta2/PDF}
+% {SDMN 1.0 beta 2 specification}. The published
+% \href{https://www.omg.org/spec/SDMN/1.0}{SDMN 1.0 specification} is the
+% reference for the project. Model validation and interchange are outside
+% the drawing interface.
+%
+% \section{Elements and links}
+% Put nodes inside \texttt{sdmndiagram}.
+% \begin{description}
+% \item[Data item] \cs{SDMNDataItem} takes optional TikZ settings, a node
+% identifier and a label.
+% \item[Item definition] \cs{SDMNItemDefinition} takes optional TikZ settings,
+% an identifier, a name and a block of fields. Separate fields with
+% \Verb!\\!. For a simple type, put its type name in the field block.
+% \item[Composition] \cs{SDMNComposition} goes from the whole to its component.
+% \item[Reference] \cs{SDMNReference} goes from the source to the referenced item.
+% \item[Data mapping] \cs{SDMNDataAssociation} goes from the item supplying the
+% data to the item receiving it. The optional fourth argument is a label
+% documenting a transformation. The package does not evaluate it.
+% \end{description}
+%
+% Use \cs{SDMNContext} to identify a model that uses a data item. The
+% arguments after the optional TikZ settings are a node identifier, the
+% notation name and the model label. Draw the documentation link with
+% \cs{SDMNUse}. Use \cs{SDMNType} to label a data item's type definition.
+% Both are documentation links provided by the package. They are distinct
+% from a DataAssociation, which is drawn between data items.
+%
+% The underlying TikZ styles are prefixed by \texttt{sdmn}. Links support
+% the anchor aliases and the routing and label keys of \textsf{modeltex-base}.
+% Extra TikZ path settings can be supplied through the \texttt{style} key.
+%
+% \section{Example}
+% The shared request is a BPMN data object in a process, a CMMN case file item
+% in a case and a DMN input in a decision model. The labels show these
+% mappings without embedding diagrams from the three notations.
+% \par\medskip
+% \noindent\sdmnfit{\input{examples/request-body.tex}}
+% \VerbatimInput[fontsize=\footnotesize,breaklines,breakanywhere]{examples/request-body.tex}
+%
+% \section{Implementation}
+%    \begin{modeltexmanualcode}
+%<*package>
+\NeedsTeXFormat{LaTeX2e}[2020-10-01]
+\ProvidesPackage{modeltex-sdmn}[2026/12/20 v0.1.0 Shared data models with TikZ]
+\RequirePackage{modeltex-base}[2026/12/19]
+\usetikzlibrary{shapes.misc,shapes.multipart}
+\definecolor{sdmnInk}{HTML}{2A4B43}
+\definecolor{sdmnDataFill}{HTML}{EAF6EF}
+\definecolor{sdmnTypeFill}{HTML}{EDF2FC}
+
+\tikzset{
+  sdmn element/.style={modeltex node,draw=sdmnInk,text width=32mm,
+    minimum height=11mm,inner sep=3pt,outer sep=0pt},
+  sdmn data item/.style={sdmn element,fill=sdmnDataFill,
+    chamfered rectangle,chamfered rectangle corners={north east},
+    chamfered rectangle sep=1.25mm,
+    path picture={\draw[sdmnInk]
+      ([xshift=-2.5mm]path picture bounding box.north east)
+      -- ++(0,-2.5mm) -- ++(2.5mm,0);}},
+  sdmn item definition/.style={sdmn element,fill=sdmnTypeFill,
+    rectangle split,rectangle split parts=2},
+  sdmn context/.style={sdmn element,densely dashed,rounded corners=2pt,fill=white},
+  sdmn composition/.style={draw=sdmnInk,{Diamond[length=2.4mm]}-{Straight Barb[angle=45:2.2mm]}},
+  sdmn reference/.style={draw=sdmnInk,dash pattern=on 5pt off 2.5pt,
+    -{Straight Barb[angle=45:2.2mm]}},
+  sdmn data association/.style={draw=sdmnInk,densely dotted,
+    -{Straight Barb[angle=45:2.2mm]}},
+  sdmn annotation/.style={draw=sdmnInk,densely dotted,-},
+}
+\NewDocumentEnvironment{sdmndiagram}{O{}}
+  {\begin{tikzpicture}[node distance=12mm,#1]}
+  {\end{tikzpicture}}
+\NewDocumentCommand\sdmnfit{O{\linewidth} m}{\diagramfit[#1]{#2}}
+\NewDocumentCommand\SDMNDataItem{O{} m m}
+  {\modeltexNode[sdmn data item,#1]{#2}{#3}}
+\NewDocumentCommand\SDMNItemDefinition{O{} m m m}
+  {\node[sdmn item definition,#1] (#2) {\textbf{#3}\nodepart{two}#4};}
+\NewDocumentCommand\SDMNContext{O{} m m m}
+  {\modeltexNode[sdmn context,#1]{#2}{\textit{\scriptsize #3}\\#4}}
+
+\newcommand\sdmn@link[5]{%
+  \begingroup
+  \tikzset{modeltex link/.append style={#1},
+    modeltex label/.append style={fill=white}}
+  \modeltexLink[#2]{#3}{#4}{#5}%
+  \endgroup}
+\NewDocumentCommand\SDMNComposition{O{} m m}
+  {\sdmn@link{sdmn composition}{#1}{#2}{#3}{}}
+\NewDocumentCommand\SDMNReference{O{} m m}
+  {\sdmn@link{sdmn reference}{#1}{#2}{#3}{}}
+\NewDocumentCommand\SDMNDataAssociation{O{} m m O{}}
+  {\sdmn@link{sdmn data association}{#1}{#2}{#3}{#4}}
+\NewDocumentCommand\SDMNType{O{} m m}
+  {\sdmn@link{sdmn annotation}{#1}{#2}{#3}{type}}
+\NewDocumentCommand\SDMNUse{O{} m m}
+  {\sdmn@link{sdmn annotation}{#1}{#2}{#3}{}}
+%</package>
+%    \end{modeltexmanualcode}
+\endinput

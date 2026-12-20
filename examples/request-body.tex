@@ -1,0 +1,12 @@
+\begin{sdmndiagram}
+  \SDMNDataItem{request}{Service request}
+  \SDMNItemDefinition[above=13mm of request]{type}{Request record}
+    {request ID: string\\priority: number}
+  \SDMNContext[at={(-4.2,-2.5)}]{process}{BPMN data object}{Receive request}
+  \SDMNContext[at={(0,-2.5)}]{case}{CMMN case file item}{Handle request}
+  \SDMNContext[at={(4.2,-2.5)}]{decision}{DMN data input}{Set response time}
+  \SDMNType[label pos=e]{request.n}{type.s}
+  \SDMNUse{process.n}{request.sw}
+  \SDMNUse{case.n}{request.s}
+  \SDMNUse{decision.n}{request.se}
+\end{sdmndiagram}
