@@ -1,0 +1,51 @@
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{modeltex-sdmn}
+\begin{document}
+\ifcsname sdmnview\endcsname\else
+  \PackageError{modeltex-sdmn-tests}{Missing deferred SDMN view}{}\fi
+\newcount\SDMNStyled
+\extractcolorspec{sdmnDataFill}\OriginalSDMNColor
+\begingroup
+\ModelTeXModelElement{request}{DataItem}{Request}
+\ModelTeXSetStyle{sdmn/data-item}{execute at begin node={\global\advance\SDMNStyled by 1}}
+\begin{sdmnview}[monochrome]
+  \SDMNDataAssociation{a.supply}{b.west}[copy identifier]
+  \SDMNDataItem[model=request]{a}{Form}
+  \SDMNDataItem[right=15mm of a]{b}{Record}
+  \SDMNItemDefinition[below=of b]{type}{Record}{identifier : string}
+  \SDMNType{b.south}{type.north}
+  \ModelTeXViewPort{a}{supply}{east}
+  \ModelTeXViewAnnotation{%
+    \edef\ActualBinding{\ModelTeXGetModelElement{a}}\def\ExpectedBinding{request}%
+    \ifx\ActualBinding\ExpectedBinding\else
+      \PackageError{modeltex-sdmn-tests}{Lost typed occurrence binding}{}\fi}
+\end{sdmnview}\par
+\endgroup
+\extractcolorspec{sdmnDataFill}\NewSDMNColor
+\ifx\OriginalSDMNColor\NewSDMNColor\else
+  \PackageError{modeltex-sdmn-tests}{Monochrome colors leaked}{}\fi
+\begin{sdmnview}
+  \SDMNDataItem{a}{Reused identifier}
+  \SDMNFolder[right=16mm of a]{b}{Case file}
+  \SDMNContainment{b.west}{a.east}
+\end{sdmnview}\par
+\ifnum\SDMNStyled=2\else
+  \PackageError{modeltex-sdmn-tests}{Unexpected style scope}{}\fi
+\ExplSyntaxOn
+\msg_redirect_name:nnn {modeltex}{unknown-endpoint}{warning}
+\ExplSyntaxOff
+\newcount\SDMNInvalidRender
+\begin{sdmnview}
+  \SDMNDataItem[execute at begin node={\global\advance\SDMNInvalidRender by 1}]{a}{Form}
+  \SDMNReference{a}{missing}
+\end{sdmnview}\par
+\ifnum\SDMNInvalidRender=0\else
+  \PackageError{modeltex-sdmn-tests}{Invalid model drew a shape}{}\fi
+\begin{tikzpicture}
+  \SDMNDataItem{a}{Immediate}
+  \ifcsname pgf@sh@ns@a\endcsname\else
+    \PackageError{modeltex-sdmn-tests}{Immediate shape did not render}{}\fi
+\end{tikzpicture}
+\end{document}

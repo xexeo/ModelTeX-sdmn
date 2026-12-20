@@ -24,7 +24,7 @@
         <img class="hero-logo" src="../logo.svg" alt="ModelTeX-sdmn">
         <h1>Modelagem de dados compartilhados</h1>
         <p class="lead">Desenhe itens de dados compartilhados, suas definições e seu uso em BPMN, CMMN e DMN.</p>
-        <p>ModelTeX-sdmn · 0.2.0 · LaTeX/TikZ</p>
+        <p>ModelTeX-sdmn · 0.3.0 · LaTeX/TikZ</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="../manual.pdf">Manual em PDF</a>
           <a class="btn btn-secondary" href="https://github.com/xexeo/ModelTeX-sdmn/blob/main/modeltex-sdmn.sty">Arquivo .sty</a>
@@ -41,6 +41,14 @@
         <p>O PDF também mostra a pasta de um caso que contém dois documentos.</p>
         <p><a href="../demo.pdf">PDF</a> · <a href="https://github.com/xexeo/ModelTeX-sdmn/blob/main/examples/demo.tex">Código LaTeX</a></p>
         <p><a href="https://www.omg.org/spec/SDMN/1.0">Especificação da OMG</a></p>
+        <h3>Mapeamento de dados em preto e branco</h3>
+        <p>O mapeamento pode aparecer antes das suas extremidades em uma vista do ModelTeX-basic.</p>
+        <pre><code>\begin{sdmnview}[monochrome]
+  \SDMNDataAssociation{form.east}{record.west}[copy identifier]
+  \SDMNDataItem{form}{Incoming form}
+  \SDMNDataItem[right=20mm of form]{record}{Shared record}
+\end{sdmnview}</code></pre>
+        <figure><img src="../ex-monochrome.png" alt="Diagrama em preto e branco com mapeamento de um formulário para um registro compartilhado" style="height:auto;max-width:100%;"></figure>
       </div>
     </section>
   </main>

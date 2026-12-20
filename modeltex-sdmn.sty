@@ -8,8 +8,8 @@
 %% Copyright (C) 2026 Geraldo Xexeo. LPPL 1.3c or later.
 %% Generated file. Edit modeltex-sdmn.dtx.
 \NeedsTeXFormat{LaTeX2e}[2020-10-01]
-\ProvidesPackage{modeltex-sdmn}[2026/12/20 v0.2.0 Shared data models with TikZ]
-\RequirePackage{modeltex-base}[2026/12/19]
+\ProvidesPackage{modeltex-sdmn}[2026/12/20 v0.3.0 Shared data models with TikZ]
+\RequirePackage{modeltex-basic}[2026/12/20]
 \usetikzlibrary{shapes.misc,shapes.multipart}
 \definecolor{sdmnInk}{HTML}{2A4B43}
 \definecolor{sdmnDataFill}{HTML}{EAF6EF}
@@ -84,17 +84,32 @@
 \NewDocumentEnvironment{sdmndiagram}{O{}}
   {\begin{tikzpicture}[node distance=12mm,#1]}
   {\end{tikzpicture}}
+\NewDocumentEnvironment{sdmnview}{O{}}
+  {\tikzset{monochrome/.code={\ModelTeXMonochrome
+    \colorlet{sdmnInk}{black}\colorlet{sdmnDataFill}{white}%
+    \colorlet{sdmnTypeFill}{white}}}%
+   \begin{basicdiagram}[node distance=12mm,#1]}
+  {\end{basicdiagram}}
 \NewDocumentCommand\sdmnfit{O{\linewidth} m}{\diagramfit[#1]{#2}}
-\NewDocumentCommand\SDMNDataItem{O{} m m}
-  {\modeltexNode[sdmn data item,#1]{#2}{#3}}
-\NewDocumentCommand\SDMNFolder{O{} m m}
-  {\modeltexNode[sdmn folder,#1]{#2}{#3}}
+\ModelTeXDefineShapeCommand\SDMNDataItem{sdmn/data-item}{sdmn data item}
+\ModelTeXDefineShapeCommand\SDMNFolder{sdmn/folder}{sdmn folder}
+\ModelTeXDefineShapeCommand\sdmn@definition{sdmn/item-definition}{sdmn item definition}
+\ModelTeXDefineShapeCommand\sdmn@context{sdmn/context}{sdmn context}
 \NewDocumentCommand\SDMNItemDefinition{O{} m m m}
-  {\node[sdmn item definition,#1] (#2) {\textbf{#3}\nodepart{two}#4};}
+  {\sdmn@definition[#1]{#2}{\textbf{#3}\nodepart{two}#4}}
 \NewDocumentCommand\SDMNContext{O{} m m m}
-  {\modeltexNode[sdmn context,#1]{#2}{\textit{\scriptsize #3}\\#4}}
+  {\sdmn@context[#1]{#2}{\textit{\scriptsize #3}\\#4}}
 
 \newcommand\sdmn@link[5]{%
+  \ModelTeXIfCollectingTF
+    {\ModelTeXStageConnection{#3,#4}{%
+       \begingroup
+       \ModelTeXResolveEndpoint\sdmn@source{#3}%
+       \ModelTeXResolveEndpoint\sdmn@target{#4}%
+       \sdmn@drawlink{#1}{#2}{\sdmn@source}{\sdmn@target}{#5}%
+       \endgroup}}
+    {\sdmn@drawlink{#1}{#2}{#3}{#4}{#5}}}
+\newcommand\sdmn@drawlink[5]{%
   \begingroup
   \tikzset{modeltex link/.append style={#1},
     modeltex label/.append style={fill=white}}

@@ -1,6 +1,6 @@
 # ModelTeX-sdmn
 
-Pacote LaTeX/TikZ para desenhar modelos de dados compartilhados da família [ModelTeX](https://github.com/xexeo/ModelTeX). A versão 0.2.0 representa itens de dados, definições, pastas e vínculos usados para documentar o compartilhamento entre BPMN, CMMN e DMN.
+Pacote LaTeX/TikZ para desenhar modelos de dados compartilhados da família [ModelTeX](https://github.com/xexeo/ModelTeX). A versão 0.3.0 representa itens de dados, definições, pastas e vínculos usados para documentar o compartilhamento entre BPMN, CMMN e DMN.
 
 [Manual em PDF](docs/manual.pdf) · [Exemplo em PDF](docs/demo.pdf) · [Código do exemplo](examples/demo.tex)
 
@@ -23,9 +23,14 @@ O exemplo de pasta mostra dois documentos contidos no arquivo de um caso. O cír
 
 A referência do projeto é [SDMN 1.0](https://www.omg.org/spec/SDMN/1.0). A implementação gráfica inicial se baseia no capítulo 10 do [PDF SDMN 1.0 beta 2](https://www.omg.org/spec/SDMN/1.0/Beta2/PDF). O pacote desenha o subconjunto acima. Importação XML, validação de modelos e avaliação de transformações ficam fora desta versão.
 
+A vista `sdmnview` usa o ModelTeX-basic para validar referências e
+vincular ocorrências gráficas ao modelo com a opção `model=`. Use
+`[monochrome]` para impressão. A interface `sdmndiagram` continua
+disponível para desenho imediato.
+
 ## Instalação e uso
 
-Coloque [modeltex-sdmn.sty](modeltex-sdmn.sty) e [modeltex-base.sty](https://github.com/xexeo/ModelTeX-base/blob/main/modeltex-base.sty) no projeto ou na sua árvore TeX. A dependência usada na validação foi o **ModelTeX-base 0.4.1**.
+Coloque [modeltex-sdmn.sty](modeltex-sdmn.sty) e [modeltex-base.sty](https://github.com/xexeo/ModelTeX-base/blob/main/modeltex-base.sty) e `modeltex-basic.sty` no projeto ou na sua árvore TeX. A dependência usada na validação foi o **ModelTeX-base 0.6.4**.
 
     \usepackage{modeltex-sdmn}
 

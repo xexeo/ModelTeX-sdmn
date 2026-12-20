@@ -24,7 +24,7 @@
         <img class="hero-logo" src="logo.svg" alt="ModelTeX-sdmn">
         <h1>Shared data modeling</h1>
         <p class="lead">Draw shared data items, their definitions and their use across BPMN, CMMN and DMN.</p>
-        <p>ModelTeX-sdmn · 0.2.0 · LaTeX/TikZ</p>
+        <p>ModelTeX-sdmn · 0.3.0 · LaTeX/TikZ</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="manual.pdf">PDF manual</a>
           <a class="btn btn-secondary" href="https://github.com/xexeo/ModelTeX-sdmn/blob/main/modeltex-sdmn.sty">Package .sty</a>
@@ -41,6 +41,14 @@
         <p>The demo also shows a case folder containing two separately described documents.</p>
         <p><a href="demo.pdf">PDF</a> · <a href="https://github.com/xexeo/ModelTeX-sdmn/blob/main/examples/demo.tex">LaTeX source</a></p>
         <p><a href="https://www.omg.org/spec/SDMN/1.0">OMG specification</a></p>
+        <h3>A monochrome data mapping</h3>
+        <p>A mapping can be declared before its endpoints in a ModelTeX-basic view.</p>
+        <pre><code>\begin{sdmnview}[monochrome]
+  \SDMNDataAssociation{form.east}{record.west}[copy identifier]
+  \SDMNDataItem{form}{Incoming form}
+  \SDMNDataItem[right=20mm of form]{record}{Shared record}
+\end{sdmnview}</code></pre>
+        <figure><img src="ex-monochrome.png" alt="Black and white diagram mapping an incoming form to a shared record" style="height:auto;max-width:100%;"></figure>
       </div>
     </section>
   </main>
