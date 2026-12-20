@@ -18,19 +18,30 @@
 % \fi
 % \title{\textsf{modeltex-sdmn}\\\large Shared data models in TikZ}
 % \author{Geraldo Xexéo}
-% \date{Version 0.1.0}
+% \date{Version 0.2.0}
 % \maketitle
 % \tableofcontents
 %
 % \section{Scope}
 % A \emph{DataItem} identifies data that can be used across BPM+ models.
 % An \emph{ItemDefinition} describes its structure. The package draws these
-% concepts and three SDMN connector families. Its shapes and connectors are
+% concepts and four SDMN connector families. Its shapes and connectors are
 % based on Chapter~10 of the OMG \href{https://www.omg.org/spec/SDMN/1.0/Beta2/PDF}
 % {SDMN 1.0 beta 2 specification}. The published
 % \href{https://www.omg.org/spec/SDMN/1.0}{SDMN 1.0 specification} is the
 % reference for the project. Model validation and interchange are outside
 % the drawing interface.
+%
+% \section{What the model records}
+% Start with data that different models need to identify consistently.
+% Declare a DataItem for the role the data plays and an ItemDefinition for
+% its structure. A case and a process can use the same DataItem without
+% duplicating the definition of its fields.
+%
+% Composition shows the components that form a whole. Containment shows
+% which items are stored in a folder or physical container. A reference
+% points to another item with an identity of its own. A data association
+% documents a mapping between data roles and can show a transformation.
 %
 % \section{Elements and links}
 % Put nodes inside \texttt{sdmndiagram}.
@@ -40,6 +51,10 @@
 % \item[Item definition] \cs{SDMNItemDefinition} takes optional TikZ settings,
 % an identifier, a name and a block of fields. Separate fields with
 % \Verb!\\!. For a simple type, put its type name in the field block.
+% \item[Folder] \cs{SDMNFolder} takes the same arguments as
+% \cs{SDMNDataItem}. It shows an item with kind \texttt{folder}.
+% \item[Containment] \cs{SDMNContainment} goes from a folder or physical
+% container to the item it holds. A circled cross marks the container.
 % \item[Composition] \cs{SDMNComposition} goes from the whole to its component.
 % \item[Reference] \cs{SDMNReference} goes from the source to the referenced item.
 % \item[Data mapping] \cs{SDMNDataAssociation} goes from the item supplying the
@@ -66,16 +81,81 @@
 % \noindent\sdmnfit{\input{examples/request-body.tex}}
 % \VerbatimInput[fontsize=\footnotesize,breaklines,breakanywhere]{examples/request-body.tex}
 %
+% \section{Folder and document}
+% A case file can hold separately described documents. The example shows
+% a case folder containing a request form and a decision record.
+% \par\medskip
+% \noindent\sdmnfit{\input{examples/folder-body.tex}}
+% \VerbatimInput[fontsize=\footnotesize,breaklines,breakanywhere]{examples/folder-body.tex}
+%
+% \addcontentsline{toc}{section}{References}
+% \begin{thebibliography}{9}
+% \bibitem{sdmnformal} Object Management Group. \emph{Shared Data Model and
+% Notation}, version 1.0. \href{https://www.omg.org/spec/SDMN/1.0}{Specification
+% and normative files}.
+% \bibitem{sdmnbeta} Object Management Group. \emph{Shared Data Model and
+% Notation}, version 1.0 beta 2. Chapter~10 covers the notation and
+% Chapter~11 covers the mappings to BPM+.
+% \href{https://www.omg.org/spec/SDMN/1.0/Beta2/PDF}{PDF used for the drawing checks}.
+% \bibitem{sce} Object Management Group. \emph{Specification Common Elements},
+% version 1.0. \href{https://www.omg.org/spec/SCE/1.0}{Specification}.
+% \end{thebibliography}
+%
 % \section{Implementation}
 %    \begin{modeltexmanualcode}
 %<*package>
 \NeedsTeXFormat{LaTeX2e}[2020-10-01]
-\ProvidesPackage{modeltex-sdmn}[2026/12/20 v0.1.0 Shared data models with TikZ]
+\ProvidesPackage{modeltex-sdmn}[2026/12/20 v0.2.0 Shared data models with TikZ]
 \RequirePackage{modeltex-base}[2026/12/19]
 \usetikzlibrary{shapes.misc,shapes.multipart}
 \definecolor{sdmnInk}{HTML}{2A4B43}
 \definecolor{sdmnDataFill}{HTML}{EAF6EF}
 \definecolor{sdmnTypeFill}{HTML}{EDF2FC}
+
+\pgfdeclareshape{sdmn folder outline}{
+  \inheritsavedanchors[from=rectangle]
+  \inheritanchorborder[from=rectangle]
+  \inheritanchor[from=rectangle]{center}
+  \inheritanchor[from=rectangle]{north}
+  \inheritanchor[from=rectangle]{south}
+  \inheritanchor[from=rectangle]{east}
+  \inheritanchor[from=rectangle]{west}
+  \inheritanchor[from=rectangle]{north east}
+  \inheritanchor[from=rectangle]{north west}
+  \inheritanchor[from=rectangle]{south east}
+  \inheritanchor[from=rectangle]{south west}
+  \inheritanchor[from=rectangle]{base}
+  \backgroundpath{%
+    \southwest
+    \edef\sdmn@left{\the\pgf@x}%
+    \edef\sdmn@bottom{\the\pgf@y}%
+    \northeast
+    \edef\sdmn@right{\the\pgf@x}%
+    \edef\sdmn@top{\the\pgf@y}%
+    \def\sdmn@nw{\pgfpoint{\sdmn@left}{\sdmn@top}}%
+    \pgfpathmoveto{\southwest}%
+    \pgfpathlineto{\pgfpoint{\sdmn@right}{\sdmn@bottom}}%
+    \pgfpathlineto{\pgfpointadd{\northeast}{\pgfpoint{0pt}{-2mm}}}%
+    \pgfpathlineto{\pgfpointadd{\pgfpointlineattime{.62}{\sdmn@nw}{\northeast}}%
+      {\pgfpoint{0pt}{-2mm}}}%
+    \pgfpathlineto{\pgfpointlineattime{.56}{\sdmn@nw}{\northeast}}%
+    \pgfpathlineto{\sdmn@nw}%
+    \pgfpathclose}}
+\pgfdeclarearrow{
+  name=SDMNCrossCircle,
+  setup code={%
+    \pgfarrowssettipend{1.2mm}%
+    \pgfarrowssetbackend{-1.2mm}%
+    \pgfarrowssetlineend{-1.2mm}%
+    \pgfarrowssetvisualbackend{-1.2mm}},
+  drawing code={%
+    \pgfsetlinewidth{.35pt}%
+    \pgfpathcircle{\pgfpointorigin}{1.05mm}\pgfusepathqstroke
+    \pgfpathmoveto{\pgfpoint{-1.05mm}{0pt}}%
+    \pgfpathlineto{\pgfpoint{1.05mm}{0pt}}%
+    \pgfpathmoveto{\pgfpoint{0pt}{-1.05mm}}%
+    \pgfpathlineto{\pgfpoint{0pt}{1.05mm}}%
+    \pgfusepathqstroke}}
 
 \tikzset{
   sdmn element/.style={modeltex node,draw=sdmnInk,text width=32mm,
@@ -86,6 +166,8 @@
     path picture={\draw[sdmnInk]
       ([xshift=-2.5mm]path picture bounding box.north east)
       -- ++(0,-2.5mm) -- ++(2.5mm,0);}},
+  sdmn folder/.style={sdmn element,sdmn folder outline,fill=sdmnDataFill},
+  sdmn containment/.style={draw=sdmnInk,{SDMNCrossCircle}-{Straight Barb[angle=45:2.2mm]}},
   sdmn item definition/.style={sdmn element,fill=sdmnTypeFill,
     rectangle split,rectangle split parts=2},
   sdmn context/.style={sdmn element,densely dashed,rounded corners=2pt,fill=white},
@@ -102,6 +184,8 @@
 \NewDocumentCommand\sdmnfit{O{\linewidth} m}{\diagramfit[#1]{#2}}
 \NewDocumentCommand\SDMNDataItem{O{} m m}
   {\modeltexNode[sdmn data item,#1]{#2}{#3}}
+\NewDocumentCommand\SDMNFolder{O{} m m}
+  {\modeltexNode[sdmn folder,#1]{#2}{#3}}
 \NewDocumentCommand\SDMNItemDefinition{O{} m m m}
   {\node[sdmn item definition,#1] (#2) {\textbf{#3}\nodepart{two}#4};}
 \NewDocumentCommand\SDMNContext{O{} m m m}
@@ -113,6 +197,8 @@
     modeltex label/.append style={fill=white}}
   \modeltexLink[#2]{#3}{#4}{#5}%
   \endgroup}
+\NewDocumentCommand\SDMNContainment{O{} m m}
+  {\sdmn@link{sdmn containment}{#1}{#2}{#3}{}}
 \NewDocumentCommand\SDMNComposition{O{} m m}
   {\sdmn@link{sdmn composition}{#1}{#2}{#3}{}}
 \NewDocumentCommand\SDMNReference{O{} m m}
