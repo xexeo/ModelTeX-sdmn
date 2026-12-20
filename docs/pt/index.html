@@ -9,26 +9,26 @@
   <link rel="stylesheet" href="../style.css">
 </head>
 <body style="--accent:#276452">
-  <header class="site-header">
-    <div class="wrap nav">
-      <a class="nav-brand" href="https://xexeo.github.io/ModelTeX/pt/">ModelTeX</a>
-      <nav class="nav-links" aria-label="Navegação">
-        <a href="https://github.com/xexeo/ModelTeX-sdmn">GitHub</a>
-        <a href="../" hreflang="en" lang="en">English</a>
-      </nav>
-    </div>
-  </header>
-  <main>
+<main>
     <section class="hero">
       <div class="wrap">
+        <div class="package-language">
+          <span class="lang-switch" aria-label="Idioma">
+            <a href="../">EN</a>
+            <a href="./" aria-current="page">PT-BR</a>
+          </span>
+        </div>
         <img class="hero-logo" src="../logo.svg" alt="ModelTeX-sdmn">
         <h1>Modelagem de dados compartilhados</h1>
         <p class="lead">Desenhe itens de dados compartilhados, suas definições e seu uso em BPMN, CMMN e DMN.</p>
-        <p>ModelTeX-sdmn · 0.3.0 · LaTeX/TikZ</p>
+
         <div class="cta-row">
-          <a class="btn btn-primary" href="../manual.pdf">Manual em PDF</a>
-          <a class="btn btn-secondary" href="https://github.com/xexeo/ModelTeX-sdmn/blob/main/modeltex-sdmn.sty">Arquivo .sty</a>
+          <a class="btn btn-primary" href="https://github.com/xexeo/ModelTeX-sdmn">GitHub</a>
+          <a class="btn btn-secondary" href="../manual.pdf">Manual</a>
+          <a class="btn btn-secondary" href="#quick-reference">Referência rápida</a>
+          <a class="btn btn-secondary" href="https://xexeo.github.io/ModelTeX/pt/">ModelTeX</a>
         </div>
+        <p>ModelTeX-sdmn · 0.3.0 · LaTeX/TikZ</p>
       </div>
     </section>
     <section id="example" class="alt">
@@ -41,7 +41,7 @@
         <p>O PDF também mostra a pasta de um caso que contém dois documentos.</p>
         <p><a href="../demo.pdf">PDF</a> · <a href="https://github.com/xexeo/ModelTeX-sdmn/blob/main/examples/demo.tex">Código LaTeX</a></p>
         <p><a href="https://www.omg.org/spec/SDMN/1.0">Especificação da OMG</a></p>
-        <h3>Mapeamento de dados em preto e branco</h3>
+        <h3 id="quick-reference">Referência rápida</h3>
         <p>O mapeamento pode aparecer antes das suas extremidades em uma vista do ModelTeX-basic.</p>
         <pre><code>\begin{sdmnview}[monochrome]
   \SDMNDataAssociation{form.east}{record.west}[copy identifier]
@@ -52,6 +52,8 @@
       </div>
     </section>
   </main>
+  <script src="https://xexeo.github.io/assets/header.js" defer></script>
   <script src="https://xexeo.github.io/ModelTeX/assets/modeltex-chrome.js" defer></script>
+  <script src="https://xexeo.github.io/assets/footer.js" defer></script>
 </body>
 </html>

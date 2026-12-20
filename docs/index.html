@@ -9,26 +9,26 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body style="--accent:#276452">
-  <header class="site-header">
-    <div class="wrap nav">
-      <a class="nav-brand" href="https://xexeo.github.io/ModelTeX/">ModelTeX</a>
-      <nav class="nav-links" aria-label="Navigation">
-        <a href="https://github.com/xexeo/ModelTeX-sdmn">GitHub</a>
-        <a href="pt/" hreflang="pt-BR" lang="pt-BR">Português</a>
-      </nav>
-    </div>
-  </header>
-  <main>
+<main>
     <section class="hero">
       <div class="wrap">
+        <div class="package-language">
+          <span class="lang-switch" aria-label="Language">
+            <a href="./" aria-current="page">EN</a>
+            <a href="pt/">PT-BR</a>
+          </span>
+        </div>
         <img class="hero-logo" src="logo.svg" alt="ModelTeX-sdmn">
         <h1>Shared data modeling</h1>
         <p class="lead">Draw shared data items, their definitions and their use across BPMN, CMMN and DMN.</p>
-        <p>ModelTeX-sdmn · 0.3.0 · LaTeX/TikZ</p>
+
         <div class="cta-row">
-          <a class="btn btn-primary" href="manual.pdf">PDF manual</a>
-          <a class="btn btn-secondary" href="https://github.com/xexeo/ModelTeX-sdmn/blob/main/modeltex-sdmn.sty">Package .sty</a>
+          <a class="btn btn-primary" href="https://github.com/xexeo/ModelTeX-sdmn">GitHub</a>
+          <a class="btn btn-secondary" href="manual.pdf">Manual</a>
+          <a class="btn btn-secondary" href="#quick-reference">Quick Reference</a>
+          <a class="btn btn-secondary" href="https://xexeo.github.io/ModelTeX/">ModelTeX</a>
         </div>
+        <p>ModelTeX-sdmn · 0.3.0 · LaTeX/TikZ</p>
       </div>
     </section>
     <section id="example" class="alt">
@@ -41,7 +41,7 @@
         <p>The demo also shows a case folder containing two separately described documents.</p>
         <p><a href="demo.pdf">PDF</a> · <a href="https://github.com/xexeo/ModelTeX-sdmn/blob/main/examples/demo.tex">LaTeX source</a></p>
         <p><a href="https://www.omg.org/spec/SDMN/1.0">OMG specification</a></p>
-        <h3>A monochrome data mapping</h3>
+        <h3 id="quick-reference">Quick Reference</h3>
         <p>A mapping can be declared before its endpoints in a ModelTeX-basic view.</p>
         <pre><code>\begin{sdmnview}[monochrome]
   \SDMNDataAssociation{form.east}{record.west}[copy identifier]
@@ -52,6 +52,8 @@
       </div>
     </section>
   </main>
+  <script src="https://xexeo.github.io/assets/header.js" defer></script>
   <script src="https://xexeo.github.io/ModelTeX/assets/modeltex-chrome.js" defer></script>
+  <script src="https://xexeo.github.io/assets/footer.js" defer></script>
 </body>
 </html>

@@ -399,3 +399,8 @@ pre {overflow-x:auto;}
 .flag{display:inline-block;width:18px;height:12px;margin-right:5px;vertical-align:-1px;border-radius:2px;background-size:cover;box-shadow:0 0 0 1px rgba(0,0,0,.18)}
 .flag-us{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 19 13'><rect width='19' height='13' fill='%23fff'/><g fill='%23B22234'><rect width='19' height='1'/><rect y='2' width='19' height='1'/><rect y='4' width='19' height='1'/><rect y='6' width='19' height='1'/><rect y='8' width='19' height='1'/><rect y='10' width='19' height='1'/><rect y='12' width='19' height='1'/></g><rect width='8' height='7' fill='%233C3B6E'/></svg>")}
 .flag-br{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 14'><rect width='20' height='14' fill='%23009C3B'/><path d='M10 1.6 18.2 7 10 12.4 1.8 7z' fill='%23FFDF00'/><circle cx='10' cy='7' r='3.1' fill='%23002776'/></svg>")}
+
+.package-language { display:flex; justify-content:flex-end; margin-bottom:14px; }
+.cta-row + .badges { margin-top:18px; }
+.package-language .lang-switch { display:inline-flex; gap:8px; }
+.package-language [aria-current=page] { font-weight:700; }
